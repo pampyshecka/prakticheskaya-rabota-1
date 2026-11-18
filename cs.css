@@ -1,0 +1,11 @@
+        body { font-family: Arial, sans-serif; max-width: 950px; margin: 30px auto; padding: 0 18px; line-height: 1.5; color: #222; }
+        nav { display: flex; gap: 18px; margin-bottom: 25px; }
+        a { color: #2457a6; }
+        section { margin: 30px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #bbb; padding: 9px; text-align: left; }
+        th { background: #eee; }
+        tr.issued { background: #fff3f3; }
+        tr.available { background: #f2fff2; }
+        form { display: grid; gap: 10px; max-width: 350px; }
+        input, select, button { padding: 8px; font: inherit; }

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя библиотека</title>
+
+    <script src="scout.js" defer></script>
+    <link rel="stylesheet" href="cs.css">
+</head>
+<body>
+    <header>
+        <h1>Моя библиотека</h1>
+        <nav>
+            <a href="#catalog">Каталог книг</a>
+            <a href="#my">Мои книги</a>
+            <a href="#add">Добавить книгу</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="catalog">
+            <h2>Каталог книг</h2>
+            <p>Список книг домашней библиотеки.</p>
+            <table id="books">
+                <thead>
+                    <tr>
+                        <th data-sort="title">Название</th>
+                        <th data-sort="author">Автор</th>
+                        <th data-sort="year">Год</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="book available" data-id="1" data-genre="Фантастика" data-status="available">
+                        <td>Пикник на обочине</td><td>Аркадий и Борис Стругацкие</td><td>1972</td><td>Доступна</td>
+                    </tr>
+                    <tr class="book issued" data-id="2" data-genre="Роман" data-status="issued">
+                        <td>Мастер и Маргарита</td><td>Михаил Булгаков</td><td>1967</td><td>Выдана</td>
+                    </tr>
+                    <tr class="book available" data-id="3" data-genre="Детектив" data-status="available">
+                        <td>Десять негритят</td><td>Агата Кристи</td><td>1939</td><td>Доступна</td>
+                    </tr>
+                    <tr class="book issued" data-id="4" data-genre="Роман" data-status="issued">
+                        <td>Белая гвардия</td><td>Михаил Булгаков</td><td>1925</td><td>Выдана</td>
+                    </tr>
+                    <tr class="book available" data-id="5" data-genre="Фантастика" data-status="available">
+                        <td>Трудно быть богом</td><td>Аркадий и Борис Стругацкие</td><td>1964</td><td>Доступна</td>
+                    </tr>
+                    <tr class="book available" data-id="6" data-genre="Детектив" data-status="available">
+                        <td>Убийство в Восточном экспрессе</td><td>Агата Кристи</td><td>1934</td><td>Доступна</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="my">
+            <h2>Мои книги</h2>
+            <ul id="my-list">
+                <li data-book-id="2">Мастер и Маргарита</li>
+                <li data-book-id="4">Белая гвардия</li>
+            </ul>
+        </section>
+
+        <section id="add">
+            <h2>Добавить книгу</h2>
+            <form id="add-form">
+                <label>Название:
+                    <input type="text" name="title" required>
+                </label>
+                <label>Автор:
+                    <input type="text" name="author" required>
+                </label>
+                <label>Год издания:
+                    <input type="number" name="year" min="1" required>
+                </label>
+                <label>Жанр:
+                    <select name="genre" required>
+                        <option value="">Выберите жанр</option>
+                        <option value="Фантастика">Фантастика</option>
+                        <option value="Роман">Роман</option>
+                        <option value="Детектив">Детектив</option>
+                    </select>
+                </label>
+                <button type="submit">Добавить</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        // Добавление новой книги в таблицу.
+        document.getElementById("add-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const tbody = document.querySelector("#books tbody");
+            const row = document.createElement("tr");
+
+            row.className = "book available";
+            row.dataset.id = String(Date.now());
+            row.dataset.genre = form.elements.genre.value;
+            row.dataset.status = "available";
+
+            const titleCell = document.createElement("td");
+            const authorCell = document.createElement("td");
+            const yearCell = document.createElement("td");
+            const statusCell = document.createElement("td");
+
+            titleCell.textContent = form.elements.title.value.trim();
+            authorCell.textContent = form.elements.author.value.trim();
+            yearCell.textContent = form.elements.year.value;
+            statusCell.textContent = "Доступна";
+
+            row.append(titleCell, authorCell, yearCell, statusCell);
+            tbody.appendChild(row);
+            form.reset();
+            alert("Книга добавлена в каталог!");
+        });
+    </script>
+</body>
+</html>
